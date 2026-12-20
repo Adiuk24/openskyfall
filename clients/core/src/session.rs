@@ -668,8 +668,11 @@ impl<T: Transport> Client<T> {
     /// have no launcher yet, so acting says so instead of acknowledging it.
     fn open(&self, name: &str) -> Result<Value, String> {
         let app = |s: &str| s.trim().to_lowercase().trim_end_matches(".exe").to_string();
+        // A web link opens in the default browser even from an app-bound task: it is a new browser
+        // window, never input into another app (the gate allows only http, https and mailto).
         if let CaptureScope::Private { name: target, .. } = &self.cfg.scope
             && app(name) != app(target)
+            && web_url(name).is_none()
         {
             return Err("off_target_app".into());
         }
