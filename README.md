@@ -18,7 +18,7 @@ Download the latest release from the **Releases** page.
 
 ## Use
 
-Press the shortcut (macOS **Ctrl+Space**, Windows **Ctrl+Alt+Space**) and type or say what you want:
+Open the command box (macOS **Cmd+Shift+Space** or click the menu-bar icon; Windows **Ctrl+Alt+Space**) and type what you want. To talk, hold **Ctrl+Space** on macOS (**Ctrl+Shift+Space** if your Mac uses Ctrl+Space to switch keyboard languages):
 
 ```
 search for weather in Dhaka
