@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The brain (OpenSkyfall.app/Contents/MacOS/opensky-brain, a compiled Bun binary) runs with the hardened
+	     runtime and no extra entitlements: it never opens the microphone or the camera. -->
+</dict>
+</plist>

@@ -1,0 +1,1002 @@
+{
+"google_top": {
+"frame": [
+1280,
+860
+],
+"elements": [
+{
+"n": 11,
+"role": "AXTextField",
+"x": 409,
+"y": 24,
+"w": 441,
+"h": 30,
+"title": "Address and search bar",
+"value": "weather in Dhaka"
+},
+{
+"n": 13,
+"role": "AXLink",
+"x": 115,
+"y": 92,
+"w": 88,
+"h": 31,
+"title": "Go to Google Home"
+},
+{
+"n": 18,
+"role": "AXLink",
+"x": 1179,
+"y": 88,
+"w": 82,
+"h": 38,
+"title": "Sign in"
+},
+{
+"n": 21,
+"role": "AXLink",
+"x": 18,
+"y": 113,
+"w": 105,
+"h": 42,
+"title": "Skip to main content"
+},
+{
+"n": 22,
+"role": "AXLink",
+"x": 18,
+"y": 113,
+"w": 105,
+"h": 42,
+"title": "Accessibility help"
+},
+{
+"n": 23,
+"role": "AXLink",
+"x": 103,
+"y": 142,
+"w": 75,
+"h": 46,
+"title": "AI Mode"
+},
+{
+"n": 24,
+"role": "AXLink",
+"x": 217,
+"y": 142,
+"w": 58,
+"h": 46,
+"title": "News"
+},
+{
+"n": 25,
+"role": "AXLink",
+"x": 274,
+"y": 142,
+"w": 70,
+"h": 46,
+"title": "Images"
+},
+{
+"n": 26,
+"role": "AXLink",
+"x": 344,
+"y": 142,
+"w": 70,
+"h": 46,
+"title": "Forums"
+},
+{
+"n": 27,
+"role": "AXLink",
+"x": 412,
+"y": 142,
+"w": 68,
+"h": 46,
+"title": "Videos"
+},
+{
+"n": 28,
+"role": "AXLink",
+"x": 479,
+"y": 142,
+"w": 104,
+"h": 46,
+"title": "Short videos"
+},
+{
+"n": 34,
+"role": "AXLink",
+"x": 871,
+"y": 298,
+"w": 299,
+"h": 119,
+"title": "Dhaka, Bangladesh 14 day weather forecast - Time and Date"
+},
+{
+"n": 37,
+"role": "AXLink",
+"x": 871,
+"y": 420,
+"w": 299,
+"h": 101,
+"title": "Google Weather"
+},
+{
+"n": 47,
+"role": "AXLink",
+"x": 178,
+"y": 142,
+"w": 40,
+"h": 46,
+"title": "All",
+"enabled": false
+},
+{
+"n": 900,
+"role": "AXStaticText",
+"x": 115,
+"y": 287,
+"w": 303,
+"h": 21,
+"ancestor": "weather in Dhaka - Google Search"
+}
+]
+},
+"google_f4": {
+"frame": [
+1280,
+860
+],
+"elements": [
+{
+"n": 4,
+"role": "AXLink",
+"x": 1179,
+"y": 7,
+"w": 82,
+"h": 67,
+"title": "Sign in"
+},
+{
+"n": 15,
+"role": "AXTextField",
+"x": 409,
+"y": 24,
+"w": 441,
+"h": 30,
+"title": "Address and search bar",
+"value": "weather in Dhaka"
+},
+{
+"n": 16,
+"role": "AXLink",
+"x": 115,
+"y": 36,
+"w": 88,
+"h": 33,
+"title": "Go to Google Home"
+},
+{
+"n": 23,
+"role": "AXLink",
+"x": 871,
+"y": 56,
+"w": 299,
+"h": 101,
+"title": "Google Weather"
+},
+{
+"n": 34,
+"role": "AXLink",
+"x": 580,
+"y": 294,
+"w": 84,
+"h": 25,
+"title": "Google Weather"
+},
+{
+"n": 35,
+"role": "AXLink",
+"x": 115,
+"y": 359,
+"w": 413,
+"h": 91,
+"title": "Dhaka, Bangladesh 14 day weather forecast\n\nTime and Date https://www.timeanddate.com › ... › Bangladesh › Dhaka"
+},
+{
+"n": 41,
+"role": "AXLink",
+"x": 115,
+"y": 804,
+"w": 424,
+"h": 55,
+"title": "Dhaka, Dhaka, Bangladesh Weather Forecast\n\nAccuWeather https://www.accuweather.com › dhaka › weather-forecast"
+},
+{
+"n": 55,
+"role": "AXStaticText",
+"x": 153,
+"y": 375,
+"w": 289,
+"h": 18,
+"value": "https://www.timeanddate.com › ... › Bangladesh › Dhaka"
+},
+{
+"n": 63,
+"role": "AXStaticText",
+"x": 153,
+"y": 819,
+"w": 294,
+"h": 18,
+"value": "https://www.accuweather.com › dhaka › weather-forecast"
+},
+{
+"n": 900,
+"role": "AXStaticText",
+"x": 885,
+"y": 9,
+"w": 177,
+"h": 77,
+"ancestor": "weather in Dhaka - Google Search"
+}
+]
+},
+"google_f7": {
+"frame": [
+1280,
+860
+],
+"elements": [
+{
+"n": 12,
+"role": "AXTextField",
+"x": 409,
+"y": 24,
+"w": 441,
+"h": 30,
+"title": "Address and search bar",
+"value": "weather in Dhaka"
+},
+{
+"n": 14,
+"role": "AXLink",
+"x": 115,
+"y": 75,
+"w": 88,
+"h": 33,
+"title": "Go to Google Home"
+},
+{
+"n": 21,
+"role": "AXLink",
+"x": 1179,
+"y": 72,
+"w": 82,
+"h": 39,
+"title": "Sign in"
+},
+{
+"n": 22,
+"role": "AXLink",
+"x": 115,
+"y": 112,
+"w": 424,
+"h": 69,
+"title": "Dhaka, Dhaka, Bangladesh Weather Forecast\n\nAccuWeather https://www.accuweather.com › dhaka › weather-forecast"
+},
+{
+"n": 24,
+"role": "AXLink",
+"x": 115,
+"y": 254,
+"w": 206,
+"h": 69,
+"title": "Dhaka - BBC Weather\n\nBBC https://www.bbc.com › weather"
+},
+{
+"n": 26,
+"role": "AXLink",
+"x": 524,
+"y": 345,
+"w": 66,
+"h": 18,
+"title": "Read more"
+},
+{
+"n": 27,
+"role": "AXLink",
+"x": 115,
+"y": 396,
+"w": 459,
+"h": 70,
+"title": "WEATHER FORECAST FOR DHAKA AND NHOOD\n\nBangladesh Meteorological Department (BMD) https://www.bmd.gov.bd › WEATHER-FORECAST-FO..."
+},
+{
+"n": 29,
+"role": "AXLink",
+"x": 291,
+"y": 488,
+"w": 66,
+"h": 17,
+"title": "Read more"
+},
+{
+"n": 30,
+"role": "AXLink",
+"x": 115,
+"y": 540,
+"w": 338,
+"h": 69,
+"title": "Dhaka, BD Hourly Weather Forecast\n\nWeather Underground https://www.wunderground.com › hourly › dhaka"
+},
+{
+"n": 32,
+"role": "AXLink",
+"x": 329,
+"y": 630,
+"w": 66,
+"h": 18,
+"title": "Read more"
+},
+{
+"n": 33,
+"role": "AXLink",
+"x": 115,
+"y": 682,
+"w": 487,
+"h": 69,
+"title": "Dhaka, BD Weather Forecast, Conditions, and Maps\n\nYahoo Weather https://weather.yahoo.com › dhaka › dhaka"
+},
+{
+"n": 35,
+"role": "AXLink",
+"x": 467,
+"y": 772,
+"w": 67,
+"h": 18,
+"title": "Read more"
+},
+{
+"n": 36,
+"role": "AXLink",
+"x": 115,
+"y": 824,
+"w": 435,
+"h": 35,
+"title": "Weather Forecast and Conditions for Dhaka ...\n\nThe Weather Channel https://weather.com › dhaka › city › dhaka › today"
+},
+{
+"n": 44,
+"role": "AXStaticText",
+"x": 153,
+"y": 127,
+"w": 294,
+"h": 19,
+"value": "https://www.accuweather.com › dhaka › weather-forecast"
+},
+{
+"n": 49,
+"role": "AXStaticText",
+"x": 153,
+"y": 270,
+"w": 163,
+"h": 18,
+"value": "https://www.bbc.com › weather"
+},
+{
+"n": 56,
+"role": "AXStaticText",
+"x": 153,
+"y": 412,
+"w": 285,
+"h": 18,
+"value": "https://www.bmd.gov.bd › WEATHER-FORECAST-FO..."
+},
+{
+"n": 65,
+"role": "AXStaticText",
+"x": 153,
+"y": 555,
+"w": 249,
+"h": 18,
+"value": "https://www.wunderground.com › hourly › dhaka"
+},
+{
+"n": 71,
+"role": "AXStaticText",
+"x": 153,
+"y": 697,
+"w": 220,
+"h": 18,
+"value": "https://weather.yahoo.com › dhaka › dhaka"
+},
+{
+"n": 77,
+"role": "AXStaticText",
+"x": 153,
+"y": 840,
+"w": 252,
+"h": 19,
+"value": "https://weather.com › dhaka › city › dhaka › today"
+},
+{
+"n": 900,
+"role": "AXStaticText",
+"x": 115,
+"y": 182,
+"w": 122,
+"h": 16,
+"ancestor": "weather in Dhaka - Google Search"
+}
+]
+},
+"bing_top": {
+"frame": [
+1280,
+860
+],
+"elements": [
+{
+"n": 10,
+"role": "AXTextField",
+"x": 409,
+"y": 24,
+"w": 441,
+"h": 30,
+"title": "Address and search bar",
+"value": "https://www.bing.com/search?q=weather+in+Dhaka"
+},
+{
+"n": 12,
+"role": "AXLink",
+"x": 1201,
+"y": 78,
+"w": 70,
+"h": 70,
+"title": "Sign in"
+},
+{
+"n": 15,
+"role": "AXLink",
+"x": 37,
+"y": 86,
+"w": 31,
+"h": 31,
+"ancestor": "weather in Dhaka - Search"
+},
+{
+"n": 21,
+"role": "AXLink",
+"x": 116,
+"y": 138,
+"w": 32,
+"h": 29,
+"title": "All"
+},
+{
+"n": 22,
+"role": "AXLink",
+"x": 171,
+"y": 138,
+"w": 80,
+"h": 29,
+"title": "Search"
+},
+{
+"n": 23,
+"role": "AXLink",
+"x": 273,
+"y": 138,
+"w": 59,
+"h": 29,
+"title": "Videos"
+},
+{
+"n": 24,
+"role": "AXLink",
+"x": 354,
+"y": 138,
+"w": 62,
+"h": 29,
+"title": "Images"
+},
+{
+"n": 25,
+"role": "AXLink",
+"x": 438,
+"y": 138,
+"w": 50,
+"h": 29,
+"title": "Maps"
+},
+{
+"n": 26,
+"role": "AXLink",
+"x": 510,
+"y": 138,
+"w": 60,
+"h": 29,
+"title": "Copilot"
+},
+{
+"n": 28,
+"role": "AXLink",
+"x": 685,
+"y": 261,
+"w": 167,
+"h": 99,
+"title": "Visibility 3.2  km Good"
+},
+{
+"n": 29,
+"role": "AXLink",
+"x": 874,
+"y": 261,
+"w": 167,
+"h": 192,
+"title": "Wind\n\n1  km/h Wind Speed 13  km/h Wind Gust Force: 0 (Calm)"
+},
+{
+"n": 30,
+"role": "AXLink",
+"x": 1063,
+"y": 261,
+"w": 168,
+"h": 192,
+"title": "Larger Map"
+},
+{
+"n": 33,
+"role": "AXLink",
+"x": 685,
+"y": 364,
+"w": 167,
+"h": 99,
+"title": "Pressure 1016  mb Rising slowly"
+},
+{
+"n": 45,
+"role": "AXLink",
+"x": 685,
+"y": 466,
+"w": 167,
+"h": 99,
+"title": "AQI 400 Hazardous"
+},
+{
+"n": 46,
+"role": "AXLink",
+"x": 874,
+"y": 476,
+"w": 167,
+"h": 192,
+"title": "Humidity\n\n88% Humid 13° Dew point Normal"
+},
+{
+"n": 47,
+"role": "AXLink",
+"x": 1063,
+"y": 476,
+"w": 168,
+"h": 192,
+"title": "Moon hours 12hrs 27mins\n11:52 Moonrise 00:20 Moonset"
+},
+{
+"n": 48,
+"role": "AXLink",
+"x": 685,
+"y": 569,
+"w": 167,
+"h": 99,
+"title": "UV 4 Moderate"
+},
+{
+"n": 49,
+"role": "AXLink",
+"x": 116,
+"y": 686,
+"w": 69,
+"h": 12,
+"title": "MSN Weather"
+},
+{
+"n": 50,
+"role": "AXLink",
+"x": 116,
+"y": 717,
+"w": 226,
+"h": 41,
+"title": "10-day Dhaka weather outlook"
+},
+{
+"n": 51,
+"role": "AXLink",
+"x": 341,
+"y": 717,
+"w": 211,
+"h": 41,
+"title": "Bangladesh 10-day forecast"
+},
+{
+"n": 52,
+"role": "AXLink",
+"x": 551,
+"y": 717,
+"w": 152,
+"h": 41,
+"title": "Live weather radar"
+},
+{
+"n": 55,
+"role": "AXLink",
+"x": 116,
+"y": 795,
+"w": 495,
+"h": 45,
+"title": "AccuWeather"
+},
+{
+"n": 56,
+"role": "AXLink",
+"x": 116,
+"y": 840,
+"w": 487,
+"h": 19,
+"title": "Dhaka, Dhaka, Bangladesh Hourly Weather | AccuWeather"
+},
+{
+"n": 57,
+"role": "AXLink",
+"x": 796,
+"y": 851,
+"w": 415,
+"h": 8,
+"title": "weather in khulna"
+},
+{
+"n": 112,
+"role": "AXStaticText",
+"x": 150,
+"y": 815,
+"w": 461,
+"h": 18,
+"value": "https://www.accuweather.com › en › bd › dhaka › hourly-weather-forecast"
+}
+]
+},
+"bing_f3": {
+"frame": [
+1280,
+860
+],
+"elements": [
+{
+"n": 10,
+"role": "AXLink",
+"x": 116,
+"y": 25,
+"w": 226,
+"h": 41,
+"title": "10-day Dhaka weather outlook"
+},
+{
+"n": 11,
+"role": "AXLink",
+"x": 341,
+"y": 25,
+"w": 211,
+"h": 41,
+"title": "Bangladesh 10-day forecast"
+},
+{
+"n": 12,
+"role": "AXTextField",
+"x": 409,
+"y": 24,
+"w": 441,
+"h": 30,
+"title": "Address and search bar",
+"value": "https://www.bing.com/search?q=weather+in+Dhaka"
+},
+{
+"n": 13,
+"role": "AXLink",
+"x": 551,
+"y": 25,
+"w": 152,
+"h": 41,
+"title": "Live weather radar"
+},
+{
+"n": 16,
+"role": "AXLink",
+"x": 116,
+"y": 103,
+"w": 495,
+"h": 45,
+"title": "AccuWeather"
+},
+{
+"n": 17,
+"role": "AXLink",
+"x": 116,
+"y": 148,
+"w": 487,
+"h": 24,
+"title": "Dhaka, Dhaka, Bangladesh Hourly Weather | AccuWeather"
+},
+{
+"n": 18,
+"role": "AXLink",
+"x": 796,
+"y": 159,
+"w": 415,
+"h": 49,
+"title": "weather in khulna"
+},
+{
+"n": 19,
+"role": "AXLink",
+"x": 116,
+"y": 214,
+"w": 622,
+"h": 72,
+"title": "Today Dhaka, Dhaka, Bangladesh Weather Forecast, with current conditions, wind, air quality, and what to …"
+},
+{
+"n": 20,
+"role": "AXLink",
+"x": 796,
+"y": 215,
+"w": 415,
+"h": 49,
+"title": "weather in dhaka today"
+},
+{
+"n": 21,
+"role": "AXLink",
+"x": 796,
+"y": 270,
+"w": 415,
+"h": 49,
+"title": "weather in rajshahi"
+},
+{
+"n": 22,
+"role": "AXLink",
+"x": 116,
+"y": 320,
+"w": 450,
+"h": 46,
+"title": "AccuWeather"
+},
+{
+"n": 23,
+"role": "AXLink",
+"x": 796,
+"y": 326,
+"w": 415,
+"h": 49,
+"title": "weather in bangladesh"
+},
+{
+"n": 24,
+"role": "AXLink",
+"x": 116,
+"y": 366,
+"w": 504,
+"h": 24,
+"title": "Dhaka, Dhaka, Bangladesh Weather Forecast | AccuWeather"
+},
+{
+"n": 25,
+"role": "AXLink",
+"x": 796,
+"y": 382,
+"w": 415,
+"h": 49,
+"title": "weather in dhaka tomorrow"
+},
+{
+"n": 26,
+"role": "AXLink",
+"x": 391,
+"y": 411,
+"w": 67,
+"h": 22,
+"title": "Read more"
+},
+{
+"n": 27,
+"role": "AXLink",
+"x": 796,
+"y": 438,
+"w": 415,
+"h": 49,
+"title": "weather in dhaka now"
+},
+{
+"n": 28,
+"role": "AXLink",
+"x": 116,
+"y": 459,
+"w": 574,
+"h": 45,
+"title": "weatherbd.com"
+},
+{
+"n": 29,
+"role": "AXLink",
+"x": 796,
+"y": 493,
+"w": 415,
+"h": 49,
+"title": "weather forecast dhaka tomorrow"
+},
+{
+"n": 30,
+"role": "AXLink",
+"x": 116,
+"y": 504,
+"w": 458,
+"h": 24,
+"title": "ঢাকা - আজকের ও আগামীকালের আবহাওয়া এবং ৭ দিনের …"
+},
+{
+"n": 31,
+"role": "AXLink",
+"x": 123,
+"y": 549,
+"w": 68,
+"h": 22,
+"title": "Read more"
+},
+{
+"n": 32,
+"role": "AXLink",
+"x": 796,
+"y": 549,
+"w": 415,
+"h": 49,
+"title": "dhaka weather next 7 days"
+},
+{
+"n": 33,
+"role": "AXLink",
+"x": 116,
+"y": 601,
+"w": 264,
+"h": 26,
+"title": "Videos of Weather In Dhaka"
+},
+{
+"n": 35,
+"role": "AXLink",
+"x": 116,
+"y": 641,
+"w": 105,
+"h": 38,
+"title": "Emrose"
+},
+{
+"n": 36,
+"role": "AXLink",
+"x": 227,
+"y": 641,
+"w": 174,
+"h": 38,
+"title": "Riviera Rain Report Channel 6 Today"
+},
+{
+"n": 37,
+"role": "AXLink",
+"x": 408,
+"y": 641,
+"w": 174,
+"h": 38,
+"title": "Weather Report Asbr"
+},
+{
+"n": 38,
+"role": "AXLink",
+"x": 589,
+"y": 641,
+"w": 111,
+"h": 38,
+"title": "Sarajevo"
+},
+{
+"n": 39,
+"role": "AXLink",
+"x": 708,
+"y": 641,
+"w": 98,
+"h": 38,
+"title": "Dublin"
+},
+{
+"n": 40,
+"role": "AXLink",
+"x": 812,
+"y": 641,
+"w": 113,
+"h": 38,
+"title": "Bangkok"
+},
+{
+"n": 41,
+"role": "AXLink",
+"x": 932,
+"y": 641,
+"w": 109,
+"h": 38,
+"title": "Chennai"
+},
+{
+"n": 42,
+"role": "AXLink",
+"x": 1048,
+"y": 641,
+"w": 140,
+"h": 38,
+"title": "Gulf Air A321"
+},
+{
+"n": 43,
+"role": "AXLink",
+"x": 1195,
+"y": 641,
+"w": 84,
+"h": 38,
+"title": "Sialkot"
+},
+{
+"n": 44,
+"role": "AXLink",
+"x": 116,
+"y": 693,
+"w": 622,
+"h": 127,
+"title": "ঘন কুয়াশায় ঢাকা পড়েছে রাজধানী | Weather | NEWS24from YouTube · Duration: 57 seconds · 1.3K views · uploaded on 3 days ago · uploaded by NEWS24 · Click to play. · ঘন কুয়াশায় ঢাকা পড়েছে রাজধানী | Weather | NEWS24 #News24 #DhakaWeather #DenseFog NEWS24 – Bangladesh’s 24/7 News Channel About NEWS24 Launched in 2016, NEWS24 is one of Bangladesh’s leading 24-hour news and current affairs television channels[1]. We deliver breaking news, in-depth ..."
+},
+{
+"n": 45,
+"role": "AXLink",
+"x": 116,
+"y": 835,
+"w": 622,
+"h": 24,
+"title": "ভরদুপুরে হঠাৎ অন্ধকার ঢাকার আকাশ, কারণ কী? | Dhaka Dark Weather Update | News | Prothom Alofrom YouTube · Duration: 2 minutes15 seconds · 148.8K views · uploaded on 3 days ago · uploaded by Prothom Alo · Click to play. · #dhakaweather #bangladeshweather #rain #densefog #prothomalo ভরদুপুরে হঠাৎ অন্ধকার ঢাকার আকাশ। রাজধানীসহ দেশের বিভিন্ন অঞ্চলে ঘন কুয়াশার সঙ্গে বৃষ্টি। বিস্তারিত ..."
+},
+{
+"n": 54,
+"role": "AXStaticText",
+"x": 150,
+"y": 123,
+"w": 461,
+"h": 18,
+"value": "https://www.accuweather.com › en › bd › dhaka › hourly-weather-forecast"
+},
+{
+"n": 69,
+"role": "AXStaticText",
+"x": 150,
+"y": 341,
+"w": 416,
+"h": 17,
+"value": "https://www.accuweather.com › en › bd › dhaka › weather-forecast"
+},
+{
+"n": 82,
+"role": "AXStaticText",
+"x": 150,
+"y": 479,
+"w": 418,
+"h": 17,
+"value": "https://weatherbd.com › weather › bangladesh › weather-bd-dhaka"
+}
+]
+}
+}

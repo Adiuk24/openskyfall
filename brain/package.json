@@ -1,0 +1,20 @@
+{
+  "name": "opensky-brain",
+  "version": "0.1.0",
+  "module": "src/main.ts",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "bun build --compile --minify src/main.ts --outfile dist/opensky-brain",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "ajv": "^8.17.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

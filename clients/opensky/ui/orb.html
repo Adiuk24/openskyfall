@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent;overflow:hidden;width:100vw;height:100vh}
+#orb{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;opacity:0;
+ background:radial-gradient(circle at 35% 30%,#fff 0,#7CD3FF 28%,#3395FA 62%,#1E6FE0 100%);
+ box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 18px 6px rgba(51,149,250,.55),0 0 42px 14px rgba(124,211,255,.35);
+ transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .2s;will-change:transform}
+#orb.on{opacity:1;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{filter:brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){#orb{transition:opacity .2s}#orb.on{animation:none}}
+</style></head><body><div id="orb" aria-hidden="true"></div><script>
+const o=document.getElementById("orb");
+window.orb={go(x,y){o.classList.add("on");o.style.transform=`translate(${x}px,${y}px)`},hide(){o.classList.remove("on")}};
+</script></body></html>

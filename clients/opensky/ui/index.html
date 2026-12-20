@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkyfall</title>
+<style>
+:root{
+  --ink:#0F1A2B;--ink2:#4A586E;--ink3:#6F7C92;--hair:rgba(15,42,80,.10);--hair2:rgba(15,42,80,.17);
+  --surface:#fff;--sunken:#EEF4FB;--card:#F4F8FD;--cardOn:#E6F2FF;--canopy:#3395FA;--deep:#1E6FE0;--accent:#1A63CC;
+  --soft:rgba(59,156,255,.14);--hold:#D48A00;--cut:#E3365A;--ok:#137A50;--okDot:#1FA971;--line:#D3DEEC;
+  --top:#DCEBFF;--bgEnd:#fff;--shadow:0 10px 34px rgba(15,42,80,.22),0 1px 0 rgba(15,42,80,.06);
+  --sky1:#A8DCFF;--sky2:#E8F5FF;--segOn:#fff;
+  --font:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ink:#F2F6FC;--ink2:#A9B5C9;--ink3:#7C89A0;--hair:rgba(255,255,255,.10);--hair2:rgba(255,255,255,.17);
+  --surface:#101828;--sunken:#0B1220;--card:#18223A;--cardOn:#16305A;--canopy:#4DA8FF;--accent:#8FD8FF;
+  --soft:rgba(77,168,255,.20);--hold:#FFBB2E;--cut:#FF5577;--ok:#4FD39A;--okDot:#38C98B;--line:#2A3652;
+  --top:#1B2D4D;--bgEnd:#0F1626;--shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07);
+  --sky1:#0B1220;--sky2:#142544;--segOn:#24344F;color-scheme:dark}}
+:root[data-theme=dark]{
+  --ink:#F2F6FC;--ink2:#A9B5C9;--ink3:#7C89A0;--hair:rgba(255,255,255,.10);--hair2:rgba(255,255,255,.17);
+  --surface:#101828;--sunken:#0B1220;--card:#18223A;--cardOn:#16305A;--canopy:#4DA8FF;--accent:#8FD8FF;
+  --soft:rgba(77,168,255,.20);--hold:#FFBB2E;--cut:#FF5577;--ok:#4FD39A;--okDot:#38C98B;--line:#2A3652;
+  --top:#1B2D4D;--bgEnd:#0F1626;--shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07);
+  --sky1:#0B1220;--sky2:#142544;--segOn:#24344F;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent;font:13px/1.35 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:10px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--canopy);outline-offset:2px}
+button:disabled{cursor:default}
+.mono{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- command box (popover) ---------- */
+#box{width:360px;margin:10px;border-radius:16px;background:linear-gradient(180deg,var(--top) 0,var(--bgEnd) 180px,var(--bgEnd));box-shadow:var(--shadow);overflow:hidden}
+.pad{padding:0 14px}
+.head{display:flex;align-items:center;gap:10px;padding:14px 14px 6px}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#7CD3FF,#3395FA 50%,#1E6FE0);display:grid;place-items:center;flex:none}
+.mark svg{width:18px;height:18px}
+.name{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.sp{flex:1}
+.status{display:flex;align-items:center;gap:6px;font-weight:500;color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hold);flex:none}
+.dot.work{background:var(--canopy);animation:pulse 1.4s ease-in-out infinite}.dot.bad{background:var(--cut)}
+@keyframes pulse{50%{opacity:.35}}
+.icon{width:32px;height:32px;display:grid;place-items:center;color:var(--ink2);transition:background .12s}
+.icon:hover{background:var(--soft)}
+.icon svg{width:18px;height:18px}
+.disc{display:flex;gap:8px;align-items:center;color:var(--ink2);padding:2px 14px 10px;font-size:12.5px}
+.lnk{margin-left:auto;font-size:12px;font-weight:600;color:var(--accent);padding:2px 6px;border-radius:6px;white-space:nowrap}.lnk:hover{background:var(--soft)}
+.disc{align-items:flex-start}.disc i{margin-top:6px}.disc span{flex:1;min-width:0;overflow-wrap:anywhere}.disc.warn i{background:var(--hold)}.disc.warn span{color:var(--ink);font-weight:600}
+.notice{margin:6px 14px 0;padding:7px 10px;border-radius:10px;background:rgba(242,166,0,.16);color:var(--ink);font-size:12.5px}
+.disc i{width:7px;height:7px;border-radius:50%;background:var(--canopy);flex:none}
+.ask{margin:0 14px;display:flex;align-items:center;gap:8px;padding:6px;border-radius:14px;background:var(--sunken);border:1px solid var(--hair);transition:border-color .12s,box-shadow .12s}
+.ask:focus-within{border-color:var(--canopy);box-shadow:0 0 0 3px var(--soft)}
+.mic{width:40px;height:40px;border-radius:50%;border:2px solid var(--canopy);color:var(--canopy);display:grid;place-items:center;flex:none;transition:background .12s}
+.mic:hover{background:var(--soft)}.mic svg{width:18px;height:18px}
+.ask input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);outline:none;user-select:text}
+.ask input::placeholder{color:var(--ink3);opacity:.75}
+.go{width:32px;height:32px;border-radius:9px;background:var(--deep);color:#fff;display:grid;place-items:center;flex:none;transition:opacity .12s,transform .12s}
+.go:disabled{opacity:.35}.go:not(:disabled):active{transform:scale(.94)}.go svg{width:16px;height:16px}
+.hint{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 14px 4px;color:var(--ink2);font-size:12.5px;font-weight:500}
+.hint .l{display:flex;align-items:center;gap:8px;white-space:nowrap}
+kbd{font:600 11px var(--mono);padding:3px 7px;border-radius:7px;border:1px solid var(--hair2);background:var(--surface);color:var(--ink)}
+.hint .r{color:var(--ink3);white-space:nowrap}
+.live{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.live .d{width:8px;height:8px;border-radius:50%;background:var(--ink3)}
+.live b{display:block;font-weight:600}.live span{color:var(--ink2);font-size:12.5px}
+.live .t{flex:1}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--hair2);position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--deep)}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sw:disabled{opacity:.55}
+.soon{font-size:11px;font-weight:600;color:var(--ink3);border:1px solid var(--hair2);border-radius:999px;padding:1px 7px;margin-left:6px}
+.seg{margin:2px 14px 0;padding:3px;border-radius:12px;background:var(--sunken);display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border:1px solid var(--hair)}
+.seg button{padding:7px 0;border-radius:9px;font-weight:500;color:var(--ink);transition:background .15s,box-shadow .15s}
+.seg button[aria-checked=true]{background:var(--segOn);font-weight:650;box-shadow:0 1px 3px rgba(15,42,80,.18)}
+.seg button:disabled{color:var(--ink3);opacity:.8}
+.seg button:not(:disabled):not([aria-checked=true]):hover{background:var(--soft)}
+.modedesc{padding:8px 14px 14px;color:var(--ink2);font-size:12.5px;min-height:46px}
+.rule{height:1px;background:var(--hair2)}
+.sec{padding:12px 14px 6px;color:var(--ink3);font-weight:500;font-size:12.5px;display:flex;justify-content:space-between}
+.sec button{color:var(--ink2);padding:0 4px;font-weight:500}.sec button:hover{color:var(--ink)}
+.now{margin:0 14px 14px;padding:12px;border-radius:16px;background:var(--sunken)}
+.now .top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.now h3{font-size:14px;font-weight:650;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now .time{color:var(--ink2);font-size:12px}
+.stop{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--hair2);font-weight:650;transition:transform .1s}
+.stop:active{transform:scale(.96)}.stop i{width:9px;height:9px;border-radius:2px;background:var(--cut)}
+.steps{list-style:none;padding:0;position:relative}
+.steps li{display:flex;align-items:center;gap:10px;padding:5px 0;position:relative}
+.steps li+li::before{content:"";position:absolute;left:10px;top:-9px;height:14px;width:1.5px;background:var(--hair2)}
+.steps .c{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--canopy)}
+.steps .c svg{width:12px;height:12px}
+.steps .running .c{background:none;border:2.5px solid var(--hold)}
+.steps .failed .c{background:rgba(227,54,90,.16);color:var(--cut)}
+.steps .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.steps .running .t{font-weight:650}
+.steps .w{color:var(--hold);font-size:12px}
+.ask-q{margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--canopy);font-size:13px;line-height:1.35}.ask-q b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:2px}
+.empty{padding:4px 14px 16px;color:var(--ink3);font-size:12.5px}
+.recent{list-style:none;padding:0 0 6px}
+.recent li{display:flex;align-items:center;gap:12px;padding:9px 14px;cursor:default}
+.recent .c{width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--canopy);display:grid;place-items:center;flex:none}
+.recent .c svg{width:11px;height:11px}
+.recent .c.x{background:rgba(227,54,90,.16);color:var(--cut)}
+.recent .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.recent .m{color:var(--ink3);font-size:12px;min-width:34px;text-align:right}
+.recent li:hover{background:var(--soft)}
+.foot{display:flex;gap:6px;padding:8px 8px;border-top:1px solid var(--hair2);align-items:center}
+.foot button{padding:6px 8px;color:var(--ink);font-size:14px;font-weight:500}
+.foot button:hover{background:var(--soft)}
+.toast{margin:0 14px 10px;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:12.5px}
+
+html.host #box{margin:0;border-radius:0;box-shadow:none}
+/* The box never grows past the window: the Now card and the Recent list scroll inside it. */
+#box{display:flex;flex-direction:column;max-height:100vh}
+#box>*{flex:none}
+#box>#nowWrap,#box>.recent{flex:0 1 auto;min-height:56px;overflow-y:auto}
+#box>#nowWrap{display:flex;flex-direction:column}#box>#nowWrap.asking{flex-shrink:0;overflow:visible}#nowWrap .now{overflow-y:auto;min-height:0}
+html.host,html.host body{background:var(--bgEnd)}
+
+/* ---------- main window: onboarding and settings ---------- */
+#main{width:720px;height:640px;display:none;flex-direction:column;background:var(--surface)}
+.skybar{height:6px;background:linear-gradient(90deg,var(--sky1),var(--sky2))}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:20px 40px 0}
+.mhead .nm{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650}
+.steps3{display:flex;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--hair2);background:var(--card)}
+.steps3 span{padding:6px 14px;border-radius:999px;font-weight:600;color:var(--ink2);font-size:13px}
+.steps3 .on{background:var(--deep);color:#fff}
+.mbody{flex:1;overflow:auto;padding:20px 40px 12px;user-select:text}
+h1{font-size:34px;letter-spacing:-.03em;font-weight:750;line-height:1.1;margin:18px 0 8px}
+.sub{color:var(--ink2);font-size:15px;margin-bottom:18px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.pick{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;transition:border-color .12s,background .12s}
+.pick:hover{border-color:var(--canopy)}
+.pick[aria-checked=true]{border-color:var(--deep);background:var(--cardOn)}
+.pick b{font-size:15px;display:block;color:var(--ink)}.pick span{color:var(--ink2);font-size:13px}
+.pick .tag{margin-left:auto;font-size:12px;font-weight:650;color:#fff;background:var(--deep);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pick .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);display:grid;place-items:center;flex:none;color:var(--deep)}
+.pick .ic svg{width:22px;height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:14px}
+.chip[aria-checked=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:650}
+.chip:not([aria-checked=true]):hover{border-color:var(--canopy)}
+.field{display:flex;gap:8px;margin:8px 0}
+.field input{flex:1;font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);user-select:text}
+.btn{padding:9px 18px;border-radius:10px;font-weight:650;border:1px solid var(--line);background:var(--surface)}
+.btn:hover{border-color:var(--canopy)}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4}
+.card .btn{vertical-align:middle}.saved{display:inline-flex;align-items:center;gap:8px;color:var(--ok);border:1.5px solid var(--ok);padding:6px 14px;border-radius:999px;font-weight:650;margin:4px 0}
+.note{color:var(--ink2);font-size:12.5px;margin:6px 0}
+.mfoot{display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:14px 40px;border-top:1px solid var(--hair2)}
+.mfoot .skip{color:var(--ink2);font-weight:600}
+.mfoot .btn{padding:11px 30px;font-size:15px;border-radius:12px}
+.row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}.row:last-child{border:0}
+.row .l{flex:1}.row .l b{display:block;font-weight:600;font-size:14px}.row .l span{color:var(--ink2);font-size:12.5px}
+.tick{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--ok);display:grid;place-items:center;flex:none}
+.tick svg{width:14px;height:14px}
+.err{color:var(--cut);font-size:12.5px;margin:4px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- command box -->
+<main id="box" class="hide" aria-label="OpenSkyfall command box">
+  <div class="head">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l7-7 7 7"/></svg></div>
+    <div class="name">OpenSkyfall</div><div class="sp"></div>
+    <div class="status" role="status" aria-live="polite"><i class="dot" id="dot"></i><span id="statusText">Waiting for you</span></div>
+    <button class="icon" id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+  </div>
+  <div class="disc"><i id="discDot"></i><span id="disc"></span><button id="scopeBtn" class="lnk"></button></div>
+  <form class="ask" id="askForm" autocomplete="off">
+    <button type="button" class="mic" id="mic" aria-label="Talk (not in this version yet)" title="Voice is not in this version yet. Type your request."><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    <input id="text" type="text" placeholder="Ask OpenSkyfall to do something" aria-label="Ask OpenSkyfall to do something" maxlength="500">
+    <button class="go" id="go" type="submit" aria-label="Send" title="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="notice hide" id="hkNotice" role="status"></div>
+  <div class="hint"><div class="l"><kbd id="hotkey">Ctrl+Alt+Space</kbd><span>from any app</span></div><div class="r">Instant: “scroll down”</div></div>
+  <div class="live"><i class="d"></i><div class="t"><b>Live <span class="soon">Soon</span></b><span>Talk while it watches and acts</span></div><button class="sw" role="switch" aria-checked="false" aria-label="Live" disabled></button></div>
+  <div class="seg" role="radiogroup" aria-label="Input mode" id="seg"></div>
+  <div class="modedesc" id="modedesc"></div>
+  <div class="rule"></div>
+  <section id="nowWrap" class="hide"><div class="sec">Now</div><div class="now" id="now"></div></section>
+  <div class="rule hide" id="nowRule"></div>
+  <div class="sec"><span>Recent</span><button id="seeAll">See all</button></div>
+  <div class="empty hide" id="noRecent">Nothing yet. Ask OpenSkyfall something above.</div>
+  <ul class="recent" id="recent"></ul>
+  <div class="foot"><button id="bHistory">History</button><button id="bSettings">Settings</button><span class="sp"></span><button id="bQuit">Quit</button></div>
+</main>
+
+<!-- onboarding / settings window -->
+<div id="main" class="hide">
+  <div class="skybar"></div>
+  <div class="mhead"><div class="nm"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l7-7 7 7"/></svg></div>OpenSkyfall</div><div class="steps3" id="steps3" role="list"></div></div>
+  <div class="mbody" id="mbody"></div>
+  <div class="mfoot" id="mfoot"></div>
+</div>
+
+<script>
+"use strict";
+if (window.ipc) document.documentElement.classList.add("host"); // the host window is the card: no margin, shadow or rounding of our own
+window.addEventListener("error", e => window.ipc && window.ipc.postMessage(JSON.stringify({t:"jserror", msg:e.message, line:e.lineno})));
+const $ = s => document.querySelector(s);
+const send = window.ipc ? m => window.ipc.postMessage(JSON.stringify(m)) : m => console.log("ipc", m);
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const MODES = [["dry-run","Dry-run","Shows what it would do and changes nothing."],["background","Background","Acts in your apps while you keep working. Your pointer stays put."],["drive","Drive","Uses your mouse and keyboard. Needs the consent step, coming soon."],["guide","Guide","Shows you where to click, you do the clicking."]];
+const VENDORS = [["openai","OpenAI","platform.openai.com/api-keys"],["anthropic","Anthropic","console.anthropic.com/settings/keys"],["gemini","Gemini","aistudio.google.com/apikey"],["openrouter","OpenRouter","openrouter.ai/keys"],["deepseek","DeepSeek","platform.deepseek.com/api_keys"],["ollama","Ollama",""]];
+const NAMES = {fake:"a scripted test model (nothing leaves this PC)",free:"free model hosts",openai:"OpenAI",anthropic:"Anthropic",gemini:"Google",openrouter:"OpenRouter",deepseek:"DeepSeek",ollama:"nobody (it stays on this PC)"};
+let S = null, ui = {step:1, vendor:null, manual:false, msg:"", err:""}, tick = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => s < 60 ? `${Math.floor(s)}:${String(Math.floor(s)%60).padStart(2,"0")}`.replace(/^(\d+):/,"0:") : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+const ago = s => s < 90 ? "now" : s < 3600 ? Math.round(s/60) + " m" : s < 86400 ? Math.round(s/3600) + " h" : Math.round(s/86400) + " d";
+const dur = s => s < 60 ? s.toFixed(s<10?1:0) + " s" : Math.round(s/60) + " m";
+
+function vendorOf(spec){ return spec.split(":")[0]; }
+
+function renderBox(){
+  const w = S.now && !S.now.finished;
+  $("#dot").className = "dot" + (w ? " work" : S.brain === "down" ? " bad" : "");
+  $("#statusText").textContent = w ? "Working" : S.brain === "down" ? "Starting up" : "Waiting for you";
+  const v = vendorOf(S.settings.provider), to = v === "ollama" ? null : (NAMES[v] || v);
+  const screen = S.scope === "screen", tg = S.target;
+  const disc = $("#disc").parentElement; disc.classList.toggle("warn", screen);
+  $("#disc").textContent = screen ? "Sharing your WHOLE screen" + (to ? ` with ${to}` : "") + " (preview only)"
+    : tg ? `Sharing only \u201c${tg}\u201d` + (to ? ` with ${to}` : "") : "Click the app you want help with, then open OpenSkyfall";
+  $("#disc").title = $("#disc").textContent;
+  $("#scopeBtn").textContent = screen ? "One window" : "Whole screen\u2026";
+  $("#scopeBtn").title = screen ? "Go back to sharing one window" : "Share your whole screen instead (preview only)";
+  const hn = $("#hkNotice"); hn.textContent = S.hotkeyNotice || ""; hn.classList.toggle("hide", !S.hotkeyNotice);
+  $("#hotkey").textContent = S.hotkey || S.settings.hotkey;
+  $("#go").disabled = !$("#text").value.trim() || w;
+  $("#seg").innerHTML = MODES.map(([k,l]) => `<button role="radio" aria-checked="${S.settings.mode===k}" data-mode="${k}" ${k==="drive"?'disabled title="Needs the consent step, coming soon"':""}>${l}</button>`).join("");
+  $("#modedesc").textContent = MODES.find(m => m[0]===S.settings.mode)[2];
+  const nowWrap = $("#nowWrap");
+  nowWrap.classList.toggle("hide", !S.now);
+  $("#nowRule").classList.toggle("hide", !S.now);
+  if (S.now){
+    const n = S.now, el = Math.max(0,(Date.now() - S.now.start)/1000);
+    $("#now").innerHTML = `<div class="top"><h3>${esc(n.title)}</h3><span class="time mono" id="clock">${fmt(n.finished ? n.secs : el)}</span>${n.finished ? "" : '<button class="stop" id="stop" aria-label="Stop"><i></i>Stop</button>'}</div>${n.ask ? `<div class="ask-q" role="status"><b>OpenSkyfall is asking</b>${esc(n.ask)}</div>` : ""}<ul class="steps">${n.steps.map(s => `<li class="${s.s}"><span class="c">${s.s==="done"?CHECK:s.s==="failed"?CROSS:""}</span><span class="t">${esc(s.t)}</span></li>`).join("")}</ul>${n.finished ? (n.failed ? '<div class="note">Stopped. Nothing else will run.</div>' : '<div class="note">Done.</div>') : ""}${n.finished && n.message ? `<div class="note msg">${esc(n.message)}</div>` : ""}`;
+    $("#nowWrap").classList.toggle("asking", !!n.ask);
+    if (n.ask) { $("#nowWrap").scrollTop = 0; $("#now").scrollTop = 0; $("#now").scrollIntoView({block:"nearest"}); } // a question is never below the fold
+    const st = $("#stop"); if (st) st.onclick = () => send({t:"stop"});
+  }
+  clearInterval(tick);
+  if (w) tick = setInterval(() => { const c = $("#clock"); if (c) c.textContent = fmt((Date.now()-S.now.start)/1000); }, 500);
+  $("#noRecent").classList.toggle("hide", S.recent.length > 0);
+  $("#recent").innerHTML = S.recent.slice(0,3).map(r => `<li><span class="c ${r.ok?"":"x"}" role="img" title="${r.ok?"Done":"Stopped"}" aria-label="${r.ok?"Done":"Stopped"}">${r.ok?CHECK:CROSS}</span><span class="t">${esc(r.title)}</span><span class="m mono">${dur(r.secs)}</span><span class="m mono">${ago(r.ago)}</span></li>`).join("");
+  if (S.toast) flash(S.toast);
+  requestAnimationFrame(() => { const b = $("#box"); b.style.maxHeight = "none"; const want = Math.ceil(b.getBoundingClientRect().height); b.style.maxHeight = ""; send({t:"resize", h: want + (window.ipc ? 0 : 20)}); });
+}
+
+/* ----- onboarding + settings ----- */
+const stepBar = n => ["Model","Permissions","Voice"].map((l,i) => `<span role="listitem" class="${i+1===n?"on":""}" ${i+1===n?'aria-current="step"':""}>${i+1} ${l}</span>`).join("");
+
+function modelPicker(){
+  const v = vendorOf(S.settings.provider), free = v === "free";
+  const sel = ui.vendor || (free ? null : v);
+  const k = sel && S.keys[sel];
+  const V = VENDORS.find(x => x[0] === sel); // undefined for a provider the list does not know (a custom one): no key field then
+  return `
+  <button class="pick" role="radio" aria-checked="${free}" data-free><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 9l-4.2 3.9L17 19l-5-2.9L7 19l1.2-6.1L4 9l5.6-.4z"/></svg></span><span><b>Free, no key</b><span>Works right away. No account. Free model hosts do the thinking, so it can be slower or busy.</span></span><span class="tag">Recommended</span></button>
+  <div class="note" style="margin:14px 0 2px;font-weight:600;color:var(--ink)">Or use your own key</div>
+  <div class="chips" role="radiogroup" aria-label="Model provider">${VENDORS.map(([id,n]) => `<button class="chip" role="radio" aria-checked="${sel===id && !free || ui.vendor===id}" data-vendor="${id}">${n}</button>`).join("")}</div>
+  ${sel && !V && sel !== "ollama" ? `<div class="card"><div class="note" style="margin:0">Provider: <b>${esc(S.settings.provider)}</b>. It is set outside this window, so there is no key to paste here. Pick another above to change it.</div></div>` : ""}
+  ${V && sel !== "ollama" ? `<div class="card">${k ? `<span class="saved">${CHECK.replace("<svg",'<svg width="16" height="16"')} Key saved in Credential Manager</span> <button class="btn" data-replace>Replace</button>` : ""}
+    ${!k || ui.replace ? `<div class="field"><input id="key" type="password" placeholder="Paste your ${esc(V[1])} key" aria-label="API key" autocomplete="off"><button class="btn pri" data-savekey>Save key</button></div>` : ""}
+    <div class="note">Get one at ${esc(V[2])}. Kept in Windows Credential Manager as OpenSky:${sel.toUpperCase()}. It is handed to OpenSkyfall's brain only while it runs.</div>
+    ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ""}</div>` : ""}
+  ${sel === "ollama" ? `<div class="card"><div class="note" style="margin:0">Needs Ollama running on this PC (localhost:11434). No key. Nothing leaves your PC.</div><button class="btn pri" data-useollama style="margin-top:8px">Use Ollama</button></div>` : ""}`;
+}
+
+function renderMain(){
+  const onb = S.view === "onboarding";
+  $("#steps3").innerHTML = onb ? stepBar(ui.step) : `<span class="on">${S.view === "history" ? "History" : "Settings"}</span>`;
+  let body = "", foot = "";
+  if (onb && ui.step === 1){
+    body = `<h1>Pick your model</h1><p class="sub">It plans every step. Free works with no setup. You can change this later in Settings.</p>${modelPicker()}`;
+    foot = `<button class="skip" data-skip>Skip</button><button class="btn pri" data-next>Continue</button>`;
+  } else if (onb && ui.step === 2){
+    body = `<h1>Permissions</h1><p class="sub">Windows needs nothing extra for OpenSkyfall. There is no permission screen to click through.</p>
+    <div class="card"><div class="row"><span class="tick">${CHECK}</span><div class="l"><b>See the screen</b><span>Windows draws a yellow border around what OpenSkyfall captures, for as long as it runs.</span></div></div>
+    <div class="row"><span class="tick">${CHECK}</span><div class="l"><b>Use your apps</b><span>It reads the app's own labels (UI Automation) and clicks through them, so your pointer can stay where it is.</span></div></div>
+    <div class="row"><span class="tick">${CHECK}</span><div class="l"><b>You stay in charge</b><span>Press Esc twice at any time to stop everything. Touching the mouse or keyboard also takes over.</span></div></div></div>
+    <p class="note">One exception: Esc twice may not reach OpenSkyfall while a window running as administrator is in front. Click a normal window first.</p>`;
+    foot = `<button class="skip" data-back>Back</button><button class="btn pri" data-next>Continue</button>`;
+  } else if (onb && ui.step === 3){
+    body = `<h1>Voice</h1><p class="sub">Press <kbd>${esc(S.hotkey || S.settings.hotkey)}</kbd> from any app to ask OpenSkyfall.</p>
+    <div class="card"><div class="row"><span class="tick">${CHECK}</span><div class="l"><b>Type your request</b><span>Works today. Short commands like “scroll down” run instantly, with no model.</span></div></div>
+    <div class="row"><span class="tick" style="color:var(--ink3)">&#8230;</span><div class="l"><b>Speak your request <span class="soon">Soon</span></b><span>Speech input is not in this version. It will appear here, with your choice of speech model.</span></div></div></div>
+    ${hotkeyBlock()}`;
+    foot = `<button class="skip" data-back>Back</button><button class="btn pri" data-finish>Start using OpenSkyfall</button>`;
+  } else if (S.view === "history"){
+    body = `<h1>History</h1><p class="sub">What you asked OpenSkyfall, newest first.</p>${S.recent.length ? `<ul class="recent">${S.recent.map(r => `<li><span class="c ${r.ok?"":"x"}" role="img" title="${r.ok?"Done":"Stopped"}" aria-label="${r.ok?"Done":"Stopped"}">${r.ok?CHECK:CROSS}</span><span class="t">${esc(r.title)}</span><span class="m">${r.ok?"Done":"Stopped"}</span><span class="m mono">${dur(r.secs)}</span><span class="m mono">${ago(r.ago)}</span></li>`).join("")}</ul>` : '<div class="empty" style="padding:0">Nothing yet. Ask OpenSkyfall something from the command box.</div>'}`;
+    foot = `<button class="btn pri" data-close>Done</button>`;
+  } else {
+    body = `<h1>Settings</h1><p class="sub">Model, shortcut and safety.</p><div class="note" style="font-weight:600;color:var(--ink)">Model</div>${modelPicker()}<div class="note" style="margin-top:18px;font-weight:600;color:var(--ink)">Shortcut</div>${hotkeyBlock()}
+    <div class="note" style="margin-top:18px;font-weight:600;color:var(--ink)">Safety</div><div class="card"><div class="row"><div class="l"><b>Esc twice stops everything</b><span>Always on. Dry-run is where every new request starts unless you pick another mode.</span></div></div></div>`;
+    foot = `<button class="btn pri" data-close>Done</button>`;
+  }
+  $("#mbody").innerHTML = body; $("#mfoot").innerHTML = foot;
+}
+function hotkeyBlock(){
+  return `${S.hotkeyNotice ? `<div class="notice" style="margin:6px 0">${esc(S.hotkeyNotice)}</div>` : ""}<div class="field"><input id="hk" value="${esc(S.hotkey || S.settings.hotkey)}" aria-label="Shortcut" spellcheck="false"><button class="btn" data-savehk>Change</button></div>${ui.hkerr ? `<div class="err">${esc(ui.hkerr)}</div>` : `<div class="note">${esc(S.hotkey || S.settings.hotkey)} is the shortcut in use. It is checked against the input-method (IME) and keyboard-layout switches.</div>`}`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.mode) send({t:"mode", v:d.mode});
+  else if (b.id === "scopeBtn") send({t:"scope", v: S.scope === "screen" ? "window" : "screen"});
+  else if (b.id === "gear" || b.id === "bSettings") send({t:"open", v:"settings"});
+  else if (b.id === "bHistory" || b.id === "seeAll") send({t:"open", v:"history"});
+  else if (b.id === "bQuit") send({t:"quit"});
+  else if (b.id === "mic"){ ui.toast = "Voice is not in this version. Type your request."; flash(ui.toast); }
+  else if ("free" in d){ ui.vendor = null; ui.replace = false; send({t:"provider", v:"free:auto"}); }
+  else if (d.vendor){ ui.vendor = d.vendor; ui.err = ""; ui.replace = false; renderMain(); }
+  else if ("replace" in d){ ui.replace = true; renderMain(); }
+  else if ("savekey" in d){ const k = $("#key").value.trim(); if (k.length < 8){ ui.err = "That does not look like a key."; renderMain(); } else { ui.err = ""; send({t:"saveKey", vendor:ui.vendor, key:k, model:""}); ui.replace = false; } }
+  else if ("useollama" in d) send({t:"provider", v:"ollama:llama3.2"});
+  else if ("next" in d){ ui.step++; renderMain(); }
+  else if ("back" in d){ ui.step--; renderMain(); }
+  else if ("skip" in d){ ui.step = 2; renderMain(); }
+  else if ("savehk" in d) send({t:"hotkey", v:$("#hk").value});
+  else if ("finish" in d) send({t:"finish"});
+  else if ("close" in d) send({t:"close"});
+});
+function flash(t){ const e = document.createElement("div"); e.className = "toast"; e.textContent = t; e.setAttribute("role","status"); $("#askForm").after(e); setTimeout(() => e.remove(), 3500); }
+$("#text").addEventListener("input", () => { $("#go").disabled = !$("#text").value.trim() || (S.now && !S.now.finished); });
+$("#askForm").addEventListener("submit", e => { e.preventDefault(); const t = $("#text").value.trim(); if (!t) return; send({t:"ask", text:t} /* the host clears the field once the request is accepted; a refused one keeps your text */); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !S.now) send({t:"hide"}); });
+
+window.osky = {
+  set(s){
+    S = typeof s === "string" ? JSON.parse(s) : s;
+    if (S.theme) document.documentElement.dataset.theme = S.theme;
+    const box = S.view === "box";
+    $("#box").classList.toggle("hide", !box); $("#main").style.display = box ? "none" : "flex";
+    $("#main").classList.remove("hide");
+    if (box) renderBox(); else { if (S.error) ui.err = S.error; ui.hkerr = S.hotkeyError || ""; renderMain(); }
+  },
+  focus(){ $("#text").focus(); },
+  clearInput(){ $("#text").value = ""; $("#go").disabled = true; }
+};
+
+/* Before the host sends state (or in a plain browser) the page still shows a sane view, then says it is ready. */
+const q = new URLSearchParams(location.search);
+const demo = !window.ipc;
+const init = window.__INIT__ || {};
+const defaults = {view: q.get("view") || (q.get("v") === "main" ? (q.get("start") || "onboarding") : "box"), theme:q.get("theme") || undefined, brain:demo ? "ok" : "down", keys:{openai:q.get("key")==="1"}, error:"", scope:q.get("scope") || "window", target:demo ? (q.get("target") === "0" ? "" : "Untitled - Notepad") : "",
+  settings:{provider:q.get("p") || "free:auto", mode:"background", hotkey:"Ctrl+Alt+Space", onboarded:true}, hotkeyNotice:q.get("hk") || "", now:null, recent:[]};
+const base = {...defaults, ...init, view: defaults.view}; // the host's own state, when the page came with one, beats the placeholders
+if (demo){
+  base.now = q.get("now") === "0" ? null : {title:"Search for Jev", start:Date.now()-8000, finished:false, failed:false, steps:[{t:"Heard \u201csearch for Jev\u201d",s:"done"},{t:"Clicked the search field",s:"done"},{t:"Typed \u201cJev\u201d",s:"done"},{t:"Press Search",s:"running"}]};
+  if (q.get("steps")) { base.now.steps = Array.from({length: +q.get("steps")}, (_, i) => ({t:"Step " + (i+1) + " of the plan", s: i < +q.get("steps") - 1 ? "done" : "running"})); }
+  if (q.get("ask")) base.now = {title:"Type new", finished:true, failed:false, secs:2.1, start:0, ask:"Which field: Search or Email? Say it again with the field name.", steps:[{t:"Heard \u201ctype new\u201d",s:"done"}]};
+  if (q.get("done")) base.now = {title:"Type hello in Notepad", finished:true, failed:q.get("done") === "fail", secs:12.4, start:0, steps:[{t:"Heard \u201ctype hello in Notepad\u201d",s:"done"},{t:"Typed \u201chello\u201d",s:q.get("done") === "fail" ? "failed" : "done"}]};
+  base.recent = q.get("recent") === "0" ? [] : [{title:"Search for Jev",secs:8.4,ago:600,ok:true},{title:"Rename the Q4 deck in File Explorer",secs:14,ago:7200,ok:true},{title:"Find the Kitehouse invoice in Outlook",secs:22,ago:14400,ok:true}];
+}
+ui.step = +(q.get("step") || 1); if (q.get("vendor")) ui.vendor = q.get("vendor");
+window.osky.set(base);
+send({t:"ready"});
+</script>
+</body>
+</html>

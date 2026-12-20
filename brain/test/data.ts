@@ -1,0 +1,2 @@
+export const createData = (over: Record<string, unknown> = {}) => ({ client: "OpenSkyTest/0.1", displays: [{ id: 1, width_pt: 128, height_pt: 96, scale: 1, origin: [0, 0] }], modes: ["dry-run", "background", "drive", "guide"], mode: "dry-run", input_backend: "dry-run", capabilities: ["ax.query", "ax.elements"], ...over });
+export function header(kind: number, ts: number, seq: number, payload: Uint8Array) { const b = new Uint8Array(13 + payload.length), v = new DataView(b.buffer); v.setUint8(0, kind); v.setFloat64(1, ts); v.setUint32(9, seq); b.set(payload, 13); return b; }
