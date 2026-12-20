@@ -676,6 +676,14 @@ impl<T: Transport> Client<T> {
         if self.cfg.mode == Mode::DryRun {
             return Ok(json!({ "via": "dry-run", "planned": ["open"] }));
         }
+        // Web links only (the brain's gate already allows nothing else); apps and folders stay unsupported.
+        if let Some(url) = web_url(name) {
+            #[cfg(windows)]
+            let spawned = std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", url]).spawn();
+            #[cfg(not(windows))]
+            let spawned = std::process::Command::new("xdg-open").arg(url).spawn();
+            return spawned.map(|_| json!({ "via": "url" })).map_err(|e| format!("open_not_found: {e}"));
+        }
         Err("bad_command: this client cannot open apps or folders yet".into())
     }
 
@@ -967,6 +975,14 @@ impl<T: Transport> Drop for Client<T> {
     }
 }
 
+/// An http(s) link with no spaces or quotes, else None.
+fn web_url(s: &str) -> Option<&str> {
+    let s = s.trim();
+    let lower = s.to_ascii_lowercase();
+    ((lower.starts_with("https://") || lower.starts_with("http://")) && s.len() > 8 && !s.contains(|c: char| c.is_whitespace() || c == '"'))
+        .then_some(s)
+}
+
 #[cfg(test)]
 mod plain_step_tests {
     use super::plain_step as ps;
@@ -985,6 +1001,8 @@ mod plain_step_tests {
         assert_eq!(plain_step("press enter", false), "Pressed Enter");
         assert_eq!(plain_step("open Notepad", false), "Opened Notepad");
         assert_eq!(plain_step("open Notepad", true), "Would open Notepad");
+        assert_eq!(super::web_url("https://www.google.com/search?q=a%20b"), Some("https://www.google.com/search?q=a%20b"));
+        for bad in ["Notepad", "file:///C:/x", "javascript:alert(1)", "https://a b", "http://"] { assert_eq!(super::web_url(bad), None, "{bad}"); }
         assert_eq!(plain_step("frobnicate 1", false), "frobnicate 1"); // unknown: raw text
         assert_eq!(plain_step("press #67", false), "Pressed a button");
         assert_eq!(ps("press #67", false, Some("Search")).unwrap(), "Pressed Search");
