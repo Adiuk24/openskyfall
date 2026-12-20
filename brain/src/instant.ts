@@ -17,7 +17,8 @@ const NUM: Record<string, number> = { a: 1, one: 1, two: 2, three: 3, four: 4, f
 const BROWSERS = /^(chrome|msedge|edge|arc|orion|zen( browser)?|duckduckgo|librewolf|waterfox|floorp|vivaldi|sigmaos|dia|comet|thorium|yandex|(naver )?whale|epiphany|gnome web|konqueror|(google chrome|chromium|microsoft edge|mozilla firefox|firefox|safari|brave( browser)?|opera)( .*)?)$/;
 const BROWSER_NAMES = /\b(microsoft edge|google chrome|mozilla firefox|brave browser|opera|vivaldi|safari|chromium)\b/i; // names that are never anything else, anywhere in an app name or window title
 const BROWSER_TAIL = /(?:^|\s[-–—|]\s)(edge|chrome|firefox|brave|opera|arc|safari|vivaldi)(?:\s*\(.*\))?\s*$/i; // Windows passes the window title: "Start page - Personal - Microsoft Edge", "Docs - Brave"
-export const isBrowser = (app?: string | null) => !!app && (BROWSERS.test(app.trim().toLowerCase().replace(/\.exe$/, "")) || BROWSER_NAMES.test(app) || BROWSER_TAIL.test(app.trim()));
+const ZW = /[\u200B-\u200D\u2060\uFEFF]/g; // Edge puts a zero-width space in its window title ("Microsoft\u200B Edge")
+export const isBrowser = (raw?: string | null) => { const app = raw?.replace(ZW, ""); return !!app && (BROWSERS.test(app.trim().toLowerCase().replace(/\.exe$/, "")) || BROWSER_NAMES.test(app) || BROWSER_TAIL.test(app.trim())); };
 
 const SHORT: Record<string, string> = {
   find: "find|find (on|in) (this |the )?page|(open|show) (the )?find( bar)?|search (on )?(this|the) page|পেজে খোঁজো",

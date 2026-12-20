@@ -61,7 +61,7 @@ describe("SEC-launch 4/5: gate", () => {
   });
 });
 
-test("SEC-launch 6: element dumps are 0600", async () => {
+test.skipIf(process.platform === "win32")("SEC-launch 6: element dumps are 0600", async () => {
   const dir = mkdtempSync(tmpdir() + "/dump-");
   const h = start(undefined, { env: { OPENSKY_DUMP_ELEMENTS: dir } }); stops.push(h.stop);
   const c = await Client.open(h.server.port, createData({ mode: "background", target_app: "F", capture: "app" }));

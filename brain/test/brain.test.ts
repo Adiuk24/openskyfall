@@ -953,3 +953,9 @@ describe("round 11: free routes and browser titles", () => {
     expect(matchInstant("search for weather", { app: "Untitled - Notepad", platform: "windows" })).toBeNull();
   });
 });
+
+test("isBrowser sees Edge through its zero-width space", async () => {
+  const { isBrowser } = await import("../src/instant.ts");
+  expect(isBrowser("Start page - Personal - Microsoft\u200B Edge")).toBe(true);
+  expect(isBrowser("Notes - Notepad")).toBe(false);
+});
