@@ -291,7 +291,8 @@ export class Session {
           const p = parseLine(line, { width: f?.w ?? 1 << 20, height: f?.h ?? 1 << 20, table: tb });
           if (!p || "error" in p) return p && "error" in p ? p.error : "bad line";
           const r = await this.runTyped(p.cmd, f, tt, tb); // a typed instant replaces like a typed plan line
-          if (r.error) return r.error;
+          // A search is proven by the results page, not by reading the address bar back (Edge's bar cannot be read): go on to Return.
+          if (r.error && !(i.kind === "search" && r.error.startsWith("unverified"))) return r.error;
         }
         return null;
       };

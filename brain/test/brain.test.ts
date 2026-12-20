@@ -890,6 +890,16 @@ describe("fix1 round 10: search instant for browsers", () => {
     expect(h.provider.calls.length).toBe(0); expect(c.got.some(e => e.type === "error")).toBe(false);
     expect(c.got.some(e => e.type === "say" && e.data.text === "Searched for “weather in Dhaka”")).toBe(true);
   }, 30000);
+  test("Windows Edge: the typed text can't be read back (unverified) but Return is still pressed and the results page proves it", async () => {
+    const { h, c } = await open(['done "model ran"\n'], browser(), { verifyWaitMs: 1200 });
+    c.ackErr['type "weather in Dhaka"'] = "unverified: the typed text could not be read back";
+    const res = bar("weather in Dhaka", "weather in Dhaka - Google Search"), orig = c.ws.onmessage as any;
+    c.ws.onmessage = (e: any) => { orig(e); if (typeof e.data === "string" && /"line":"press return"/.test(e.data)) setTimeout(() => { const sq = c.frame(); c.send("ax.elements", tbl(res, sq)); }, 100); };
+    c.send("ax.elements", tbl(bar("127.0.0.1:8799/long.html"))); c.send("input.text.append", { text: "search for weather in Dhaka" });
+    await c.wait(e => e.type === "task.updated" && e.data.notes.length > 0, 15000);
+    expect(c.lines()).toContain("press return"); expect(h.provider.calls.length).toBe(0);
+    expect(c.got.some(e => e.type === "say" && e.data.text === "Searched for “weather in Dhaka”")).toBe(true);
+  }, 30000);
   test("C2: the page never becomes a results page: honest not_done", async () => {
     const old = bar("127.0.0.1:8799/long.html");
     const { c } = await search("search for weather in Dhaka", [old, old, old, old, old]);
