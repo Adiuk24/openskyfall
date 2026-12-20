@@ -87,6 +87,9 @@ public final class UserInputTap {
             }
             return Unmanaged.passUnretained(event)
         }
+        // A listen-only tap is created but sees no keys (so no Esc twice) without Input Monitoring:
+        // ask macOS once, which lists OpenSkyfall there and shows the system prompt.
+        if !CGPreflightListenEventAccess() { _ = CGRequestListenEventAccess() }
         guard let t = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .listenOnly,
                                         eventsOfInterest: Self.mask, callback: cb, userInfo: ref)
         else {

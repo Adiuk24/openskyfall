@@ -68,6 +68,9 @@ export function matchInstant(text: string, ctx: Ctx = {}): Instant | null {
   let s = text.trim().replace(POLITE, "").replace(/[\s,]+(please|প্লিজ)[.!]*$/i, "").replace(/[ .!।]+$/, "").replace(/\s+/g, " ").trim();
   if (!s) return null;
   const low = s.toLowerCase();
+  // Outside a browser only an explicit web search opens one ("search for X" in Notes may mean Notes' own search).
+  const wq = !isBrowser(ctx.app) && /^(search\s+the\s+(web|internet)|google)\b/i.test(s) ? searchQuery(s) : null;
+  if (wq) return { kind: "open", ...r(`Searched the web for “${wq}”`, `ওয়েবে “${wq}” খুঁজেছি`), lines: () => ["open " + quote("https://www.google.com/search?q=" + encodeURIComponent(wq))] };
   const q = isBrowser(ctx.app) ? searchQuery(s) : null;
   if (q) return { kind: "search", ...r(`Searched for “${q}”`, `“${q}” খুঁজেছি`), needsApp: true, query: q, // plain keyboard path: address bar, select all, type, Return
     lines: () => [`press ${mod}+l`, "wait 300", `press ${mod}+a`, "type " + quote(q), "press return"] };

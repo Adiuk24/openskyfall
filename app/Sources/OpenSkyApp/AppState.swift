@@ -806,10 +806,9 @@ final class AppState: ObservableObject {
         }
         s.events.error = { [weak self] e in
             if e.code == "insert" || e.code == "bad_event" { self?.insertFinished(ok: false, dryRun: false) }
-            // The overlay shows the short line (ClientSession); when that
-            // line could not say it all, the card has the whole reason.
-            let n = CompanionNotice.error(code: e.code, message: e.message)
-            if n.full != n.short { self?.showProblem(n.full) }
+            // The overlay shows the short line (ClientSession); the card always
+            // has the whole reason, so an older problem never stays on it.
+            self?.showProblem(CompanionNotice.error(code: e.code, message: e.message).full)
         }
         s.events.clock = { [weak self] c in self?.clock(c) }
         s.events.log = { NSLog("OpenSky: %@", $0) }

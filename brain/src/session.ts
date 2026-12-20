@@ -292,6 +292,7 @@ export class Session {
           if (!p || "error" in p) return p && "error" in p ? p.error : "bad line";
           const r = await this.runTyped(p.cmd, f, tt, tb); // a typed instant replaces like a typed plan line
           // A search is proven by the results page, not by reading the address bar back (Edge's bar cannot be read): go on to Return.
+          if (r.denied) return `not allowed: ${r.reason ?? "blocked for safety"}`;
           if (r.error && !(i.kind === "search" && r.error.startsWith("unverified"))) return r.error;
         }
         return null;

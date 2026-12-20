@@ -71,6 +71,7 @@ export function assess(c: Cmd, g: GateCtx = {}): Verdict {
     else if (g.mode === "drive" && !g.table?.elements.size) return { action: "confirm", risk: 0.6, reason: "a click by position with no element list to check it against" };
   }
   if (c.verb === "el_press" || c.verb === "el_type" || c.verb === "el_focus") { const v = elementVerdict(c.args.element, c); if (v) return v; }
+  if (c.verb === "open" && SECURITY_WINDOW.test(c.args.text)) return { action: "deny", risk: 1, reason: "System Settings and security windows are off limits; open them yourself" };
   if (c.verb === "open" && /^(?!https?:|mailto:)[a-z][a-z0-9+.-]*:/i.test(c.args.text)) return { action: "deny", risk: 0.9, reason: "only http, https and mailto links open" };
   return ok;
 }

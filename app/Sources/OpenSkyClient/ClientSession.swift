@@ -437,6 +437,7 @@ public final class ClientSession {
         capturer?.wake()
     }
     var lastActivity: Double = 0
+    var lastOtherFront: NSRunningApplication?
 
     public func sendAudio(_ chunk: Data, seq: UInt32) {
         noteActivity()
@@ -649,7 +650,10 @@ public final class ClientSession {
                 events.log("capture stopped while idle")
             }
         }
-        let front = Apps.frontmost
+        // Our own command box in front is never the app the user means: keep the one before it.
+        let now = Apps.frontmost
+        if let n = now, n.processIdentifier != ProcessInfo.processInfo.processIdentifier { lastOtherFront = n }
+        let front = lastOtherFront ?? now
         let p = Displays.pointer
         guard !busy else { return }
         let targetPID = config.targetApp.flatMap { t in capturer?.bound?.pid ?? ScreenCapturer.targetProcess(t)?.processIdentifier }

@@ -437,7 +437,7 @@ describe("fix1", () => {
   test("C2: a type refused as read-only goes back to the model with a Ctrl+L hint, not a stop", async () => {
     const { h, c } = await open(['type "cats"\n', 'press control+l\ndone "searched"\n'], createData({ platform: "windows" }));
     c.ackErr['type "cats"'] = "field is read-only";
-    c.send("input.text.append", { text: "search the web for cats now" });
+    c.send("input.text.append", { text: "find cats on the web now" });
     const t = await done(c);
     expect(t.data.state).toBe("done"); expect(h.provider.calls.length).toBe(2);
     expect(h.provider.calls[1].messages.at(-1)!.content).toMatch(/Ctrl\+L|Cmd\+L/);
@@ -806,7 +806,7 @@ describe("fix1 round 7c: a search is not done until it was sent and the page cha
     const { h, c } = await open(['type #1 "cats"\ndone "searched"\n', 'press return\ndone "searched"\n'], bg());
     const orig = c.ws.onmessage as any; let cur = bar(); const iv = setInterval(() => { const sq = c.frame(); try { c.send("ax.elements", tb([cur], sq)); } catch { /* closed */ } }, 150); stops.push(() => clearInterval(iv));
     c.ws.onmessage = (e: any) => { orig(e); if (typeof e.data === "string" && /"line":"press return"/.test(e.data)) cur = bar("https://www.google.com/search?q=cats"); };
-    c.send("ax.elements", tb([bar()])); c.send("input.text.append", { text: "search the web for cats" });
+    c.send("ax.elements", tb([bar()])); c.send("input.text.append", { text: "find cats on the web" });
     const t = await done(c); expect(t.data.state).toBe("done");
     expect(h.provider.calls.length).toBe(2); expect(h.provider.calls[1].messages.at(-1)!.content).toContain("did not press Enter");
     expect(c.lines().filter(l => l.startsWith("done")).length).toBe(1 + 1); // the first done line was sent to the client as a line but the task went on
@@ -870,6 +870,11 @@ describe("fix1 round 10: search instant for browsers", () => {
     expect(matchInstant("ঢাকার আবহাওয়া সার্চ করো", { app: "Safari" })!.query).toBe("ঢাকার আবহাওয়া");
     expect(matchInstant("search for weather in Dhaka", { app: "Notes" })).toBeNull(); expect(matchInstant("search for weather", { app: null })).toBeNull();
     expect(matchInstant("search", { app: "Safari" })).toBeNull();
+    // Mac 2 round 3: from the command box (no browser in front) an explicit web search opens the default browser, no model call
+    for (const app of ["OpenSkyfall", "Notes", null]) expect(matchInstant("search the web for weather in Dhaka", { app })!.lines(0, 0)).toEqual(['open "https://www.google.com/search?q=weather%20in%20Dhaka"']);
+    expect(matchInstant("google cats", { app: "Finder" })!.kind).toBe("open");
+    // Mac 2 round 3: opening System Settings is refused with a reason, not run
+    expect(assess((parseLine('open "System Settings"', { width: 100, height: 100 }) as any).cmd)).toMatchObject({ action: "deny" });
     expect(matchInstant("search for cats and then email it to Anna", { app: "Safari" })).toBeNull();
     expect(matchInstant("search the page for cats", { app: "Safari" })).toBeNull();
   });
