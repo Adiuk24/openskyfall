@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v5
       - run: swift build
         working-directory: app
-      - run: swift test
+      # One at a time: several tests time real events and starve on a 3-core runner.
+      - run: swift test --no-parallel
         working-directory: app
   windows-app:
     runs-on: windows-latest
