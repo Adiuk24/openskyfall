@@ -12,7 +12,7 @@ export const defaultDriverSpec = (env: Record<string, string | undefined> = proc
 export async function connectDriver(spec: DriverSpec = defaultDriverSpec()): Promise<Driver> {
   const env = Object.fromEntries(Object.entries({ ...process.env, ...spec.env }).filter(([k, v]) => v !== undefined && !/_API_KEY$/.test(k))) as Record<string, string>; // the driver never needs model keys
   const transport = new StdioClientTransport({ command: spec.command, args: spec.args ?? [], env, stderr: "ignore" });
-  const client = new Client({ name: "openskyfall-computer-use", version: "0.1.0" });
+  const client = new Client({ name: "openskyfall-computer-use", version: "0.2.1" });
   await client.connect(transport);
   return {
     async call(name, args) {

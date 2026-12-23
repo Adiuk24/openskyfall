@@ -41,7 +41,7 @@ export async function callTool(c: Computer, name: string, args: Record<string, u
 
 export async function main() {
   const allow = new Set((process.env.CU_ALLOW_APPS ?? "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
-  const server = new Server({ name: "openskyfall-computer-use", version: "0.1.0" }, { capabilities: { tools: {} } });
+  const server = new Server({ name: "openskyfall-computer-use", version: "0.2.1" }, { capabilities: { tools: {} } });
   const confirm: Confirm = async req => {
     if (req.kind === "app" && allow.has(req.app.toLowerCase())) return true;
     if (!server.getClientCapabilities()?.elicitation) return false; // the host cannot ask the user: deny

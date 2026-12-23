@@ -9,12 +9,13 @@ import { screenDiff } from "./crop.ts";
 import { type Provider, MissingKey, OfflineError, FREE_DOWN_EN, FREE_DOWN_BN, createProvider, dims, isScripted, requireKey } from "./providers.ts";
 import { transcribe } from "./stt.ts";
 import { cropJpeg, zoomJpeg } from "./crop.ts";
+import { version } from "../package.json";
 
 export type Cfg = { provider: string; stt?: string; maxTurns?: number; maxSeconds?: number; env?: Record<string, string | undefined>; makeProvider?: (spec: string) => Provider; log?: (s: string) => void; verifySettleMs?: number; verifyWaitMs?: number; token?: string };
 type Frame = { jpeg: Uint8Array; w: number; h: number; seq: number; t: number; meta: Record<string, any> };
 type Task = { id: number; title: string; status: "active" | "queued" | "done"; notes: string[] };
 type Ack = { cmd_id: string; ok: boolean; at?: number; error?: string; observed?: any } | null;
-export const BRAIN = "opensky/0.1";
+export const BRAIN = `opensky/${version}`;
 const MODES = new Set(["dry-run", "background", "drive", "guide"]);
 const PLATFORMS = new Set(["macos", "windows", "linux"]);
 const NO_PROGRESS_TURNS = 3, SAME_SCREEN = 0.01, PAGE_CHANGED = 0.1, MAX_ACTS = 12, MAX_SAME_TARGET = 3, HEADER = 13, MAX_TALK_S = 120;

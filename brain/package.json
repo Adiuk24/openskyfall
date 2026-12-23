@@ -1,6 +1,6 @@
 {
   "name": "opensky-brain",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "module": "src/main.ts",
   "type": "module",
   "private": true,

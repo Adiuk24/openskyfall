@@ -244,6 +244,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         if popover.isShown { popover.performClose(nil) } else { popover.show(relativeTo: b.bounds, of: b, preferredEdge: .minY) }
     }
 
+    @objc func openDownloadPage() {
+        NSWorkspace.shared.open(URL(string: "https://github.com/Adiuk24/openskyfall/releases/latest")!)
+    }
+
     /// Right-click (or Control-click) on the menu-bar icon.
     func statusMenu() -> NSMenu {
         let m = NSMenu()
@@ -259,8 +263,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                 back.target = u
                 m.addItem(back)
             }
-            m.addItem(.separator())
+        } else {  // built-in updates are off (see start): open the download page instead
+            let page = NSMenuItem(title: "Check for Updates…", action: #selector(openDownloadPage), keyEquivalent: "")
+            page.target = self
+            m.addItem(page)
         }
+        m.addItem(.separator())
         let settings = NSMenuItem(title: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: ",")
         settings.target = self
         m.addItem(settings)
