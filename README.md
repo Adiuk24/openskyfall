@@ -1,5 +1,7 @@
 # OpenSkyfall
 
+![OpenSkyfall on macOS and Windows, showing sample tasks](docs/screens/openskyfall.png)
+
 **Tell your computer what to do and watch it do it.** Type it on macOS or Windows, or say it on macOS.
 
 OpenSkyfall is a free, open-source desktop agent for **macOS** and **Windows**. It reads the apps on your screen, then clicks, types and scrolls for you: search the web, open the second result, fill a form, type into the right window. English and Bangla.
