@@ -1,12 +1,13 @@
 # OpenSkyfall
 
-**Tell your computer what to do — by text or voice — and watch it do it.**
+**Tell your computer what to do and watch it do it.** Type it on macOS or Windows, or say it on macOS.
+
 OpenSkyfall is a free, open-source desktop agent for **macOS** and **Windows**. It reads the apps on your screen, then clicks, types and scrolls for you: search the web, open the second result, fill a form, type into the right window. English and Bangla.
 
 - **Free by default** — works with free, keyless AI models; bring your own key (OpenAI, Anthropic, Gemini, OpenRouter) if you want.
 - **Fast** — common commands (“scroll down”, “next tab”, “search for …”, “open the second result”, “type "hello" in Search”) run instantly, without an AI call.
 - **Private mode** — share only one app window instead of the whole screen.
-- **You stay in control** — risky actions (send, pay, delete, passwords, system settings) ask first; press **Esc twice** to stop at any time.
+- **You stay in control** — risky actions (send, pay, delete, passwords) ask first, and it refuses to open System Settings and security windows; press **Esc twice** to stop at any time.
 - **Light** — a native Swift app on macOS, a small Rust tray app on Windows, and a one-file Bun brain.
 
 ## Install
@@ -18,7 +19,7 @@ Download the latest release from the **Releases** page.
 
 ## Use
 
-Open the command box (macOS **Cmd+Shift+Space** or click the menu-bar icon; Windows **Ctrl+Alt+Space**) and type what you want. To talk, hold **Ctrl+Space** on macOS (**Ctrl+Shift+Space** if your Mac uses Ctrl+Space to switch keyboard languages):
+Open the command box (macOS **Cmd+Shift+Space** or click the menu-bar icon; Windows **Ctrl+Alt+Space**) and type what you want. To talk, hold **Ctrl+Space** on macOS (**Ctrl+Shift+Space** if your Mac uses Ctrl+Space to switch keyboard languages). Voice is not in the Windows version yet. Try:
 
 ```
 search for weather in Dhaka
@@ -47,8 +48,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## Credits
 
-OpenSkyfall's app, clients and protocol started from [Freefall](https://github.com/walidboulanouar/freefall) (MIT, © Freefall contributors) — thank you. See `LICENSE` and `docs/FREEFALL-LICENSE.txt`.
+OpenSkyfall's app, clients and protocol started from [Freefall](https://github.com/walidboulanouar/freefall) (MIT, © Freefall contributors) — thank you. The macOS app in `app/`, the clients in `clients/` and the protocol in `protocol/` start from it. See `LICENSE` and `docs/FREEFALL-LICENSE.txt`.
 
 ## License
 
-MIT — Copyright (c) 2026 Adioris Ltd. See [LICENSE](LICENSE).
+MIT — Copyright (c) 2026 Adioris Ltd and Freefall contributors. See [LICENSE](LICENSE).

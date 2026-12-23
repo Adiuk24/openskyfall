@@ -5,7 +5,7 @@ Please report security problems privately, not in public issues: use GitHub's **
 ## How OpenSkyfall protects you
 
 - The brain listens only on your computer (localhost), on a fresh port each launch, and only accepts the app that started it (a random per-launch token). Web pages cannot connect to it.
-- Risky actions (send, pay, delete, passwords, system settings, card numbers) ask for your confirmation; System Settings and security windows are refused. Only the app's own Settings can turn confirmations off.
+- Risky actions (send, pay, delete, passwords, card numbers) ask for your confirmation; System Settings and security windows are refused. Only the app's own Settings can turn confirmations off.
 - Keys are kept in the macOS Keychain / Windows Credential Manager.
 - Press **Esc twice** to stop any task.
 

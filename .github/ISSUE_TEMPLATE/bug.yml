@@ -1,0 +1,29 @@
+name: Bug report
+description: Something did not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't post API keys, passwords or private things on your screen. Security problem? Use **Report a vulnerability** in the Security tab instead."
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer
+      options: [macOS, Windows]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: OpenSkyfall release and system version
+      placeholder: v0.1.1 on macOS 15.2
+    validations: { required: true }
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask it to do, and in which app?
+    validations: { required: true }
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened instead?
+    validations: { required: true }
