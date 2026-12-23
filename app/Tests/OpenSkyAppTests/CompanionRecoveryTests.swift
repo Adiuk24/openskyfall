@@ -100,9 +100,9 @@ struct CompanionRecoveryTests {
         let message = "Task failed: ProviderError: HTTP 429 from api.example.com: rate limit reached for requests per minute"
         s.handle(try Envelope(type: EventType.error, ts: 0, data: JSONValue.from(ErrorEvent(code: "task", message: message))))
         #expect(state.answer == message && state.answerIsProblem)
-        // A short error is all on the companion: the answer stays.
+        // A short error replaces an old answer too: the card always shows the newest problem.
         state.showAnswer("The invoice total is 120 EUR.")
         s.handle(try Envelope(type: EventType.error, ts: 0, data: JSONValue.from(ErrorEvent(code: "audio_empty", message: "No audio: hold the talk keys"))))
-        #expect(state.answer == "The invoice total is 120 EUR." && !state.answerIsProblem)
+        #expect(state.answer == CompanionNotice.error(code: "audio_empty", message: "No audio: hold the talk keys").full && state.answerIsProblem)
     }
 }

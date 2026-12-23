@@ -10,21 +10,26 @@ import Testing
 @Suite struct SpokenReplyTests {
     static let reply = "I typed hello"
 
+    /// Newer macOS (seen on 27.3) never ends `write` with an empty buffer, so wait for didFinish.
+    final class Finish: NSObject, AVSpeechSynthesizerDelegate {
+        var done: CheckedContinuation<Void, Never>?
+        func end() { done?.resume(); done = nil }
+        func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { end() }
+        func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { end() }
+    }
+
     /// Renders `u` and returns (frames, sample rate, peak 0...1).
     static func render(_ u: AVSpeechUtterance, to path: String?) async -> (frames: Int, rate: Double, peak: Float) {
         let synth = AVSpeechSynthesizer()
+        let finish = Finish()
+        synth.delegate = finish
         var frames = 0, rate = 0.0
         var peak: Float = 0
         var file: AVAudioFile?
         await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
-            var finished = false
+            finish.done = done
             synth.write(u) { buffer in
-                guard !finished else { return }
-                guard let pcm = buffer as? AVAudioPCMBuffer, pcm.frameLength > 0 else {
-                    finished = true  // an empty buffer marks the end
-                    done.resume()
-                    return
-                }
+                guard let pcm = buffer as? AVAudioPCMBuffer, pcm.frameLength > 0 else { return }
                 frames += Int(pcm.frameLength)
                 rate = pcm.format.sampleRate
                 if let ch = pcm.floatChannelData?[0] {
